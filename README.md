@@ -1,6 +1,6 @@
 <img width="6336" height="1584" alt="image" src="https://github.com/user-attachments/assets/f90f3da0-aee1-4432-9614-35e0ee259abc" />
 
-<h1 align="center">Neko Playground (Tests)</h1>
+<h1 align="center">Neko Playground</h1>
 
 <p align="center">
   <strong>Capital Routing Layer for RWA on Stellar</strong>
