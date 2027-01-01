@@ -1068,6 +1068,42 @@ export class LendingService {
       return { xdr: "", error: friendlyError };
     }
   }
+
+  /**
+   * Build apply_queued_reserve_params transaction once the timelock has unlocked.
+   */
+  async applyQueuedReserveParams(
+    asset: string,
+    walletAddress: string,
+    contractId: string = networks.testnet.pool1ContractId
+  ): Promise<LendingOperationResult> {
+    try {
+      const client = this.getClient(contractId, walletAddress);
+      const assembled = await client.apply_queued_reserve_params({ asset });
+      return { xdr: assembled.toXDR() };
+    } catch (error) {
+      console.error("Error building apply_queued_reserve_params transaction:", error);
+      return { xdr: "", error: extractContractError(error, "rwa-lending") };
+    }
+  }
+
+  /**
+   * Build cancel_queued_reserve_params transaction before the timelock unlocks.
+   */
+  async cancelQueuedReserveParams(
+    asset: string,
+    walletAddress: string,
+    contractId: string = networks.testnet.pool1ContractId
+  ): Promise<LendingOperationResult> {
+    try {
+      const client = this.getClient(contractId, walletAddress);
+      const assembled = await client.cancel_queued_reserve_params({ asset });
+      return { xdr: assembled.toXDR() };
+    } catch (error) {
+      console.error("Error building cancel_queued_reserve_params transaction:", error);
+      return { xdr: "", error: extractContractError(error, "rwa-lending") };
+    }
+  }
 }
 
 // Export singleton instance
